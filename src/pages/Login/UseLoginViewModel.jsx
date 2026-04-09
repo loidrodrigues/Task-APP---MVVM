@@ -1,27 +1,23 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { loginRequest } from "./loginService";
 
-export default function UseLoginViewModel() {
+export default function useLoginViewModel() {
   const [userName, setUserName] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState(null);
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const Navigate = useNavigate();
+  const navigate = useNavigate();
   const handleLogin = async () => {
     setLoading(true);
-    setError(null);
+    setError("");
     try {
       if (!userName || !password) {
         setError("Please enter both username and password.");
         return;
       }
-
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-      if (userName === "admin" && password === "123456") {
-        Navigate("/dashboard");
-      } else {
-        setError("Invalid username or password.");
-      }
+      await loginRequest({ userName, password });
+      navigate("/dashboard");
     } catch (error) {
       console.log(error);
       setError("Login failed. Please try again.");
@@ -36,9 +32,7 @@ export default function UseLoginViewModel() {
     password,
     setPassword,
     error,
-    setError,
     loading,
-    setLoading,
     handleLogin,
   };
 }

@@ -1,9 +1,8 @@
 import { Spinner } from "@/components/ui/spinner";
-
-import UseLoginViewModel from "./UseLoginViewModel";
+import useLoginViewModel from "./UseLoginViewModel";
 
 export default function LoginPage() {
-  const vm = UseLoginViewModel();
+  const vm = useLoginViewModel();
   return (
     <div className="w-full h-full flex flex-col items-center mt-32 justify-center">
       <h1 className="text-3xl font-bold mb-4">Login Page</h1>
@@ -19,6 +18,7 @@ export default function LoginPage() {
             Username
           </label>
           <input
+            value={vm.userName}
             onChange={(e) => vm.setUserName(e.target.value)}
             className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
             id="username"
@@ -34,6 +34,7 @@ export default function LoginPage() {
             Password
           </label>
           <input
+            value={vm.password}
             onChange={(e) => vm.setPassword(e.target.value)}
             className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 mb-1 leading-tight focus:outline-none focus:shadow-outline"
             id="password"
