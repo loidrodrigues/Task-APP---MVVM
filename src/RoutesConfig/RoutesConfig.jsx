@@ -1,7 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import HeroPage from "../pages/HeroPage";
-import LoginPage from "@/pages/LoginPage";
-import NavBar from "@/components/mycomponents/NavBar";
+import LoginPage from "@/pages/Login/LoginPage";
 import Dashboard from "@/pages/Dashboard";
 
 export default function RoutesConfig() {

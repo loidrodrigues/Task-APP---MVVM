@@ -1,40 +1,9 @@
 import { Spinner } from "@/components/ui/spinner";
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+
+import UseLoginViewModel from "./UseLoginViewModel";
 
 export default function LoginPage() {
-  const [userName, setUserName] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(false);
-
-  const navigate = useNavigate();
-
-  const handleLogin = async () => {
-    setLoading(true);
-    setError(null);
-
-    try {
-      if (!userName || !password) {
-        setError("Please enter both username and password.");
-        return;
-      }
-
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-
-      if (userName === "admin" && password === "123456") {
-        navigate("/dashboard");
-      } else {
-        setError("Invalid username or password.");
-      }
-    } catch (error) {
-      console.log(error);
-      setError("Login failed. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
+  const vm = UseLoginViewModel();
   return (
     <div className="w-full h-full flex flex-col items-center mt-32 justify-center">
       <h1 className="text-3xl font-bold mb-4">Login Page</h1>
@@ -50,7 +19,7 @@ export default function LoginPage() {
             Username
           </label>
           <input
-            onChange={(e) => setUserName(e.target.value)}
+            onChange={(e) => vm.setUserName(e.target.value)}
             className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
             id="username"
             type="text"
@@ -65,22 +34,24 @@ export default function LoginPage() {
             Password
           </label>
           <input
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) => vm.setPassword(e.target.value)}
             className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 mb-1 leading-tight focus:outline-none focus:shadow-outline"
             id="password"
             type="password"
             placeholder="*********"
           />
         </div>
-        {error && <p className="text-red-500 text-xs italic mb-4">{error}</p>}
+        {vm.error && (
+          <p className="text-red-500 text-xs italic mb-4">{vm.error}</p>
+        )}
         <div className="flex items-center justify-between">
           <button
-            onClick={handleLogin}
-            disabled={loading}
+            onClick={vm.handleLogin}
+            disabled={vm.loading}
             className="bg-green-500 w-full hover:bg-green-600 text-white cursor-pointer py-2 px-4 rounded focus:outline-none focus:shadow-outline"
             type="button"
           >
-            {loading ? (
+            {vm.loading ? (
               <div className="flex items-center justify-center">
                 <Spinner />
               </div>
